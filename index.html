@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proof of Opt-In Consent — TriContinent Construction Chemicals Trading</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy-light: #243660;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --teal: #2A7F7F;
+    --teal-light: #3AA0A0;
+    --cream: #FAF8F3;
+    --cream-dark: #F0EDE4;
+    --text: #1a1a2e;
+    --text-muted: #5a6080;
+    --border: #ddd9ce;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-emblem {
+    width: 44px;
+    height: 44px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 18px;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.3px;
+  }
+
+  .logo-sub {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-badge {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d1a30 60%, #162238 100%);
+    padding: 70px 40px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .doc-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .doc-type::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 580px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .meta-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .meta-value {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  /* ─── LAYOUT ─── */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 40px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* ─── SIDEBAR NAV ─── */
+  .sidebar {
+    position: sticky;
+    top: 76px;
+  }
+
+  .nav-title {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding-left: 14px;
+  }
+
+  .nav-list {
+    list-style: none;
+    border-left: 2px solid var(--border);
+  }
+
+  .nav-list li a {
+    display: block;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    margin-left: -2px;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+
+  .nav-list li a:hover,
+  .nav-list li a.active {
+    color: var(--navy);
+    border-left-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .nav-list li a .num {
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    margin-right: 6px;
+  }
+
+  .sidebar-box {
+    margin-top: 28px;
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .sidebar-box-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .sidebar-box p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .sidebar-box a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    display: block;
+    margin-top: 10px;
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+    min-width: 0;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 90px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    width: 36px;
+    height: 36px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .section h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 28px 0 12px;
+  }
+
+  .section p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  /* ─── INFO TABLE ─── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+
+  .info-table tr:nth-child(even) td:first-child { background: #f0ede7; }
+  .info-table tr:nth-child(odd) td:first-child { background: var(--cream-dark); }
+  .info-table tr:nth-child(even) td:last-child { background: #faf8f5; }
+  .info-table tr:nth-child(odd) td:last-child { background: #fff; }
+
+  .info-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .info-table td:first-child {
+    font-weight: 600;
+    color: var(--navy);
+    width: 200px;
+    white-space: nowrap;
+  }
+
+  .info-table td:last-child {
+    color: var(--text-muted);
+  }
+
+  /* ─── CHANNEL CARDS ─── */
+  .channel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .channel-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .channel-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .channel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--teal);
+  }
+
+  .channel-letter {
+    width: 32px;
+    height: 32px;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .channel-card h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .channel-card p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+
+  .channel-card .quote-box {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ─── KEYWORDS ─── */
+  .keyword-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .keyword {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── RETENTION TABLE ─── */
+  .ret-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  }
+
+  .ret-table th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .ret-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .ret-table tr:nth-child(even) td { background: #faf8f5; }
+  .ret-table tr:nth-child(odd) td { background: #fff; }
+
+  .ret-table td:first-child {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* ─── DISCLOSURE BOX ─── */
+  .disclosure-box {
+    background: #fff;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px 32px;
+    position: relative;
+  }
+
+  .disclosure-box::before {
+    content: '"';
+    position: absolute;
+    top: -18px;
+    left: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .disclosure-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  .disclosure-box p:last-child { margin-bottom: 0; }
+
+  /* ─── COMPLIANCE PILLS ─── */
+  .compliance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .compliance-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .compliance-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 13px;
+  }
+
+  .compliance-item strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .compliance-item span {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-left: 6px;
+  }
+
+  /* ─── CERTIFICATION ─── */
+  .cert-block {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 36px 40px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cert-block::before {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+
+  .cert-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .cert-block p {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 28px;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .cert-field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 6px;
+  }
+
+  .cert-field .value {
+    font-size: 15px;
+    color: #fff;
+    font-weight: 500;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .cert-field .sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 5px;
+  }
+
+  /* ─── PRINT BUTTON ─── */
+  .actions-bar {
+    max-width: 1100px;
+    margin: 0 auto 0;
+    padding: 0 40px 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+  }
+
+  .btn-outline:hover { background: var(--navy); color: #fff; }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .site-footer strong { color: var(--gold); font-weight: 500; }
+
+  /* ─── PRINT ─── */
+  @media print {
+    .site-header, .sidebar, .actions-bar { display: none; }
+    .layout { grid-template-columns: 1fr; padding: 0; }
+    .hero { padding: 32px; }
+    body { background: #fff; }
+  }
+
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .channel-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+    .hero, .layout, .actions-bar { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-mark">
+      <div class="logo-emblem">TC</div>
+      <div class="logo-text">
+        <div class="logo-name">TriContinent Construction Chemicals</div>
+        <div class="logo-sub">Trading &amp; International Brokerage</div>
+      </div>
+    </div>
+    <div class="header-badge">Twilio Compliance Doc</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="doc-type">Official Compliance Document</div>
+    <h1>Proof of <span>Opt-In Consent</span><br>Twilio Messaging Registration</h1>
+    <p class="hero-subtitle">This document demonstrates that TriContinent Construction Chemicals Trading collects, stores, and manages SMS &amp; WhatsApp opt-in consent in full compliance with Twilio's policies and applicable law.</p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Document Date</span>
+        <span class="meta-value" id="doc-date">—</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Contact</span>
+        <span class="meta-value">Kayode Dosunmu</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Email</span>
+        <span class="meta-value">info@tricontinentconstructionchem.com</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Document Type</span>
+        <span class="meta-value">A2P 10DLC / WhatsApp Business Opt-In Proof</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS -->
+<div class="actions-bar">
+  <button class="btn btn-primary" onclick="window.print()">🖨 Print / Save as PDF</button>
+  <button class="btn btn-outline" onclick="copyLink()">🔗 Copy Page URL</button>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="nav-title">Contents</div>
+    <ul class="nav-list">
+      <li><a href="#s1"><span class="num">01</span>Business Information</a></li>
+      <li><a href="#s2"><span class="num">02</span>Messaging Purpose</a></li>
+      <li><a href="#s3"><span class="num">03</span>Opt-In Mechanisms</a></li>
+      <li><a href="#s4"><span class="num">04</span>Opt-Out Handling</a></li>
+      <li><a href="#s5"><span class="num">05</span>Data Retention</a></li>
+      <li><a href="#s6"><span class="num">06</span>Disclosure Language</a></li>
+      <li><a href="#s7"><span class="num">07</span>Regulatory Compliance</a></li>
+      <li><a href="#s8"><span class="num">08</span>Certification</a></li>
+    </ul>
+    <div class="sidebar-box">
+      <div class="sidebar-box-title">Twilio Use Case</div>
+      <p>A2P SMS &amp; WhatsApp Business Messaging for B2B construction chemicals trade communications.</p>
+      <a href="mailto:info@tricontinentconstructionchem.com">→ Contact Us</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- S1: Business Info -->
+    <section class="section" id="s1">
+      <div class="section-header">
+        <div class="section-num">01</div>
+        <h2>Business Information</h2>
+      </div>
+      <table class="info-table">
+        <tr><td>Legal Business Name</td><td>TriContinent Construction Chemicals Trading</td></tr>
+        <tr><td>Business Type</td><td>International Trading / Broker (B2B)</td></tr>
+        <tr><td>Primary Contact</td><td>Kayode Dosunmu — International Trading Partner</td></tr>
+        <tr><td>Email</td><td>info@tricontinentconstructionchem.com</td></tr>
+        <tr><td>Offices</td><td>Atlanta, USA &nbsp;|&nbsp; Frankfurt, Germany &nbsp;|&nbsp; Lagos, Nigeria</td></tr>
+        <tr><td>Industry</td><td>Construction Chemicals — Concrete Admixtures</td></tr>
+        <tr><td>Twilio Use</td><td>A2P SMS &amp; WhatsApp Business Messaging</td></tr>
+        <tr><td>Document Date</td><td id="table-date">—</td></tr>
+      </table>
+    </section>
+
+    <!-- S2: Purpose -->
+    <section class="section" id="s2">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <h2>Purpose of Messaging Program</h2>
+      </div>
+      <p>TriContinent uses Twilio-powered messaging solely for legitimate B2B business communications with prospects and clients who have explicitly opted in. No promotional spam or third-party advertising is ever sent.</p>
+      <p>The following message types are sent through TriContinent messaging channels:</p>
+      <div class="compliance-list" style="margin-top:16px;">
+        <div class="compliance-item"><div class="compliance-icon">📋</div><div>Product quotation delivery and pricing updates</div></div>
+        <div class="compliance-item"><div class="compliance-icon">📦</div><div>Order confirmation, proforma invoice delivery, and shipment status</div></div>
+        <div class="compliance-item"><div class="compliance-icon">📅</div><div>Meeting scheduling, follow-up reminders, and appointment confirmations</div></div>
+        <div class="compliance-item"><div class="compliance-icon">💬</div><div>Business inquiry responses to inbound leads</div></div>
+        <div class="compliance-item"><div class="compliance-icon">📄</div><div>Compliance documentation sharing (product data sheets, certifications)</div></div>
+        <div class="compliance-item"><div class="compliance-icon">🔁</div><div>Trial order coordination and feedback requests</div></div>
+      </div>
+    </section>
+
+    <!-- S3: Opt-In Mechanisms -->
+    <section class="section" id="s3">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <h2>Opt-In Mechanisms</h2>
+      </div>
+      <p>TriContinent collects opt-in consent through four verified channels. All require affirmative action by the recipient before any message is sent.</p>
+      <div class="channel-grid">
+        <div class="channel-card">
+          <div class="channel-letter">A</div>
+          <h4>Website Contact Form</h4>
+          <p>Visitors complete a contact/inquiry form with an explicit checkbox (unchecked by default). Consent is not a condition of purchase.</p>
+          <div class="quote-box">"By checking this box, I consent to receive SMS and/or WhatsApp messages from TriContinent… Reply STOP to opt out at any time."</div>
+        </div>
+        <div class="channel-card">
+          <div class="channel-letter">B</div>
+          <h4>WhatsApp Business Initiation</h4>
+          <p>All WhatsApp contacts are initiated by the prospect first. An auto-reply confirms opt-in scope before any further communication occurs.</p>
+          <div class="quote-box">"Thank you for reaching out… You'll receive quotes, product info, and order updates via WhatsApp. Reply STOP at any time to opt out."</div>
+        </div>
+        <div class="channel-card">
+          <div class="channel-letter">C</div>
+          <h4>Email-to-SMS Double Opt-In</h4>
+          <p>When clients request SMS communication via email, TriContinent sends a double opt-in confirmation. SMS only begins after an affirmative reply.</p>
+          <div class="quote-box">"Reply YES to confirm your consent to receive SMS messages from TriContinent… Reply STOP to opt out."</div>
+        </div>
+        <div class="channel-card">
+          <div class="channel-letter">D</div>
+          <h4>Trade Show / In-Person Sign-Up</h4>
+          <p>At trade shows and in-person meetings, prospects complete a physical or digital sign-up card with the same consent language. Records are digitized within 24 hours.</p>
+          <div class="quote-box">Same disclosure text as the website form. Records archived in CRM with timestamp and event reference.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Opt-Out -->
+    <section class="section" id="s4">
+      <div class="section-header">
+        <div class="section-num">04</div>
+        <h2>Opt-Out Mechanism</h2>
+      </div>
+      <p>Every message includes a clear opt-out instruction. The following keywords are honored immediately and automatically across all channels:</p>
+      <h3>SMS Keywords</h3>
+      <div class="keyword-row">
+        <span class="keyword">STOP</span>
+        <span class="keyword">STOPALL</span>
+        <span class="keyword">UNSUBSCRIBE</span>
+        <span class="keyword">CANCEL</span>
+        <span class="keyword">END</span>
+        <span class="keyword">QUIT</span>
+      </div>
+      <h3>WhatsApp Keywords</h3>
+      <div class="keyword-row">
+        <span class="keyword">STOP</span>
+        <span class="keyword">OPT OUT</span>
+        <span class="keyword">REMOVE ME</span>
+      </div>
+      <h3>Upon Opt-Out</h3>
+      <div class="compliance-list">
+        <div class="compliance-item"><div class="compliance-icon">✓</div><div>Contact is immediately flagged as opted-out in the CRM</div></div>
+        <div class="compliance-item"><div class="compliance-icon">✓</div><div>No further messages sent from any TriContinent channel</div></div>
+        <div class="compliance-item"><div class="compliance-icon">✓</div><div>Opt-out timestamp and method recorded for compliance audit</div></div>
+        <div class="compliance-item"><div class="compliance-icon">✓</div><div>Single confirmation sent: "You have been unsubscribed. You will receive no further messages from TriContinent."</div></div>
+        <div class="compliance-item"><div class="compliance-icon">✓</div><div>Opt-out records retained permanently; never overridden without new explicit opt-in</div></div>
+      </div>
+    </section>
+
+    <!-- S5: Retention -->
+    <section class="section" id="s5">
+      <div class="section-header">
+        <div class="section-num">05</div>
+        <h2>Consent Record Retention Policy</h2>
+      </div>
+      <p>TriContinent maintains the following records for every opted-in contact:</p>
+      <table class="ret-table" style="margin-top:16px;">
+        <thead>
+          <tr>
+            <th>Record Type</th>
+            <th>What Is Stored</th>
+            <th>Retention Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Opt-In Record</td><td>Channel, timestamp, IP, phone number, disclosure shown</td><td>Minimum 5 years</td></tr>
+          <tr><td>Opt-Out Record</td><td>Keyword received, timestamp, channel, confirmation sent</td><td>Permanent</td></tr>
+          <tr><td>Form Submission</td><td>Full form data with consent checkbox state</td><td>Minimum 5 years</td></tr>
+          <tr><td>Message Log</td><td>Sent/received messages, delivery status, timestamps</td><td>3 years</td></tr>
+          <tr><td>CRM Sync</td><td>Contact record with consent status, region, product interest</td><td>Duration of relationship + 5 years</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- S6: Disclosure -->
+    <section class="section" id="s6">
+      <div class="section-header">
+        <div class="section-num">06</div>
+        <h2>Disclosure Language at Point of Opt-In</h2>
+      </div>
+      <p>The following exact disclosure text is shown to all opt-in contacts before consent is collected. This language is compliant with TCPA (USA), GDPR (Germany/EU), and NDPC (Nigeria):</p>
+      <div class="disclosure-box" style="margin-top:20px;">
+        <p>By providing your phone number and checking this box, you consent to receive SMS and/or WhatsApp messages from TriContinent Construction Chemicals Trading regarding product quotes, order status, business updates, and related communications. Message frequency varies based on activity. Message and data rates may apply.</p>
+        <p>Reply STOP at any time to opt out. Reply HELP for assistance. Consent is not required as a condition of purchase or service. View our Privacy Policy at <strong>www.tricontinentconstructionchem.com/privacy</strong>.</p>
+      </div>
+    </section>
+
+    <!-- S7: Compliance -->
+    <section class="section" id="s7">
+      <div class="section-header">
+        <div class="section-num">07</div>
+        <h2>Applicable Regulatory Compliance</h2>
+      </div>
+      <p>TriContinent's messaging program is designed to comply with all applicable regulations. Contacts are managed under the regulatory framework of their respective region.</p>
+      <div class="compliance-list" style="margin-top:16px;">
+        <div class="compliance-item"><div class="compliance-icon">🇺🇸</div><div><strong>TCPA</strong><span>Telephone Consumer Protection Act — United States</span></div></div>
+        <div class="compliance-item"><div class="compliance-icon">🇺🇸</div><div><strong>CAN-SPAM Act</strong><span>Email &amp; digital messaging — United States</span></div></div>
+        <div class="compliance-item"><div class="compliance-icon">🇪🇺</div><div><strong>GDPR</strong><span>General Data Protection Regulation — European Union / Germany</span></div></div>
+        <div class="compliance-item"><div class="compliance-icon">🇳🇬</div><div><strong>NDPC Act 2023</strong><span>Nigeria Data Protection Commission Act — Nigeria</span></div></div>
+        <div class="compliance-item"><div class="compliance-icon">📡</div><div><strong>Twilio AUP &amp; Messaging Policy</strong><span>Twilio Acceptable Use Policy and Messaging Guidelines</span></div></div>
+        <div class="compliance-item"><div class="compliance-icon">📋</div><div><strong>CTIA Best Practices</strong><span>Messaging Principles and Best Practices</span></div></div>
+        <div class="compliance-item"><div class="compliance-icon">🔢</div><div><strong>A2P 10DLC</strong><span>Application-to-Person 10-Digit Long Code Registration — USA</span></div></div>
+      </div>
+    </section>
+
+    <!-- S8: Certification -->
+    <section class="section" id="s8">
+      <div class="section-header">
+        <div class="section-num">08</div>
+        <h2>Authorized Representative Certification</h2>
+      </div>
+      <div class="cert-block">
+        <h3>Certification Statement</h3>
+        <p>I, the undersigned, hereby certify that the information contained in this document is accurate and complete. TriContinent Construction Chemicals Trading collects, stores, and manages SMS/WhatsApp opt-in consent in accordance with Twilio's policies and all applicable laws in each operating jurisdiction.</p>
+        <div class="cert-grid">
+          <div class="cert-field">
+            <label>Authorized Signatory</label>
+            <div class="value">Kayode Dosunmu</div>
+            <div class="sub">International Trading Partner</div>
+          </div>
+          <div class="cert-field">
+            <label>Title &amp; Organization</label>
+            <div class="value">TriContinent Construction Chemicals Trading</div>
+            <div class="sub">Atlanta, USA · Frankfurt, Germany · Lagos, Nigeria</div>
+          </div>
+          <div class="cert-field">
+            <label>Email</label>
+            <div class="value">info@tricontinentconstructionchem.com</div>
+            <div class="sub">Primary Business Contact</div>
+          </div>
+          <div class="cert-field">
+            <label>Document Date</label>
+            <div class="value" id="cert-date">—</div>
+            <div class="sub">Date of certification</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <strong>TriContinent Construction Chemicals Trading</strong><br>
+  info@tricontinentconstructionchem.com &nbsp;·&nbsp; Atlanta, USA &nbsp;·&nbsp; Frankfurt, Germany &nbsp;·&nbsp; Lagos, Nigeria<br>
+  <span style="margin-top:6px;display:block;">This document is intended for Twilio Trust Hub / A2P registration and regulatory compliance purposes.</span>
+</footer>
+
+<script>
+  // Set live date
+  const d = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('doc-date').textContent = d;
+  document.getElementById('table-date').textContent = d;
+  document.getElementById('cert-date').textContent = d;
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('.section[id]');
+  const navLinks = document.querySelectorAll('.nav-list a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      alert('Page URL copied to clipboard!');
+    });
+  }
+</script>
+</body>
+</html>
